@@ -1,0 +1,1198 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>APPRENONS ENSEMBLE</title>
+<style>
+:root{
+  --bg1:#fff7e6;
+  --bg2:#e6f7ff;
+  --card:#ffffff;
+  --ink:#1b1b1b;
+  --accent:#ff6f00;
+  --accent2:#7c3aed;
+  --shadow:0 12px 30px rgba(0,0,0,.09);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji";
+  background:radial-gradient(circle at 20% 0%, var(--bg2), transparent 45%),
+             radial-gradient(circle at 80% 10%, #f3e8ff, transparent 40%),
+             linear-gradient(180deg,var(--bg1),#fff);
+  color:var(--ink);
+}
+header{
+  padding:16px 14px 10px;
+  position:sticky; top:0;
+  background:rgba(255,247,230,.92);
+  backdrop-filter:blur(7px);
+  border-bottom:1px solid rgba(0,0,0,.05);
+  z-index:5;
+}
+.wrap{max-width:1040px;margin:0 auto;padding:0 14px 28px}
+h1{margin:0;font-size:22px;letter-spacing:.3px}
+.sub{opacity:.8;margin-top:4px;font-size:13px}
+.row{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-top:14px}
+@media(max-width:900px){.row{grid-template-columns:1fr}}
+.card{
+  background:var(--card);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:14px;
+  border:1px solid rgba(0,0,0,.06);
+}
+.pill{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 10px;border-radius:999px;
+  background:#fff3e0;border:1px solid rgba(255,111,0,.25);
+  font-weight:900;
+}
+.pill small{font-weight:800;opacity:.7}
+.btn{
+  cursor:pointer;border:none;border-radius:14px;
+  padding:12px 14px;font-weight:1000;font-size:15px;
+  box-shadow:0 10px 18px rgba(0,0,0,.06);
+}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-purple{background:var(--accent2);color:#fff}
+.btn-ghost{background:#f3f4f6}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn:active{transform:translateY(1px)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 10px;border-radius:14px;
+  background:#f3e8ff;border:1px solid rgba(106,27,154,.18);
+  font-weight:1000;
+}
+.tag{
+  display:inline-block;padding:6px 10px;border-radius:999px;
+  font-size:12px;font-weight:1000;
+  border:1px solid rgba(0,0,0,.08);background:#f8fafc;
+}
+.tag.fr{background:#e3f2fd;border-color:rgba(25,118,210,.22)}
+.tag.math{background:#e8f5e9;border-color:rgba(46,125,50,.22)}
+.tag.hist{background:#fff3e0;border-color:rgba(255,111,0,.22)}
+.tag.geo{background:#f3e5f5;border-color:rgba(106,27,154,.22)}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.stat{flex:1;min-width:150px;background:#f7fbff;border:1px solid rgba(25,118,210,.18);border-radius:14px;padding:10px}
+.stat .k{font-size:12px;opacity:.75}
+.stat .v{font-size:18px;font-weight:1100;margin-top:4px}
+.muted{opacity:.78}
+.qbox{margin-top:10px;padding:12px;border-radius:14px;border:1px solid rgba(0,0,0,.07);background:#fffdf7}
+.choice{
+  display:block;width:100%;text-align:left;margin-top:8px;
+  padding:10px 12px;border-radius:14px;border:1px solid rgba(0,0,0,.1);
+  background:#fff;font-weight:1000;
+}
+.choice.correct{border-color:rgba(46,125,50,.5);background:#e8f5e9}
+.choice.wrong{border-color:rgba(211,47,47,.35);background:#ffebee}
+.podium{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+.pod{border-radius:14px;padding:10px;border:1px solid rgba(0,0,0,.06);background:#fff;text-align:center}
+.pod .m{font-size:22px}
+.pod .n{font-weight:1000}
+.pod .s{opacity:.7;font-weight:1000}
+hr{border:none;border-top:1px dashed rgba(0,0,0,.1);margin:12px 0}
+
+/* Modal */
+#modalWrap{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:18px;z-index:50}
+#modalWrap.show{display:flex}
+.modal{position:absolute;inset:0;background:rgba(0,0,0,.38)}
+.modal-inner{position:relative;max-width:820px;width:100%;background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:16px}
+.avatarGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+@media(max-width:560px){.avatarGrid{grid-template-columns:repeat(3,1fr)}}
+.avatarCard{padding:10px;border-radius:14px;border:1px solid rgba(0,0,0,.08);background:#fff;text-align:center;font-weight:1000}
+.avatarCard .e{font-size:34px}
+.avatarCard.sel{outline:3px solid rgba(255,111,0,.35);background:#fff3e0}
+.small{font-size:12px;opacity:.78}
+
+/* Fireworks */
+#fx{position:fixed;inset:0;pointer-events:none;display:none;z-index:80}
+#fx.show{display:block}
+.particle{position:absolute;width:8px;height:8px;border-radius:50%;opacity:.95;animation:pop 900ms ease-out forwards}
+@keyframes pop{
+  0%{transform:translate(0,0) scale(1); opacity:1}
+  100%{transform:translate(var(--dx), var(--dy)) scale(.15); opacity:0}
+}
+.spark{position:absolute;font-size:22px;animation:spark 900ms ease-out forwards}
+@keyframes spark{
+  0%{transform:translate(0,0) scale(.9); opacity:1}
+  100%{transform:translate(var(--dx), var(--dy)) scale(1.6); opacity:0}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
+      <div>
+        <h1>🎮 APPRENONS ENSEMBLE</h1>
+        <div class="sub">🎯 QCM CM1 (Cycle 3) • ⭐ Récompenses • 🏆 Classement • 🧠 Fiches Héros</div>
+      </div>
+      <div class="pill">
+        <span id="playerBadge">🐼 Ayoub</span>
+        <small>• Niveau</small> <span id="level">1</span>
+        <small>• ⭐</small> <span id="stars">0</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="row">
+    <div class="card" id="mainCard"></div>
+    <div class="card" id="sideCard"></div>
+  </div>
+</div>
+
+<div id="modalWrap"></div>
+<div id="fx"></div>
+
+<script>
+const APP_DATA = {"avatars": [{"id": "panda", "emoji": "🐼", "label": "Panda cool"}, {"id": "fox", "emoji": "🦊", "label": "Renard malin"}, {"id": "tiger", "emoji": "🐯", "label": "Tigre champion"}, {"id": "frog", "emoji": "🐸", "label": "Grenouille zen"}, {"id": "cat", "emoji": "🐱", "label": "Chat rapide"}, {"id": "dog", "emoji": "🐶", "label": "Chien fidèle"}, {"id": "koala", "emoji": "🐨", "label": "Koala tranquille"}, {"id": "unicorn", "emoji": "🦄", "label": "Licorne magique"}, {"id": "robot", "emoji": "🤖", "label": "Robot futur"}, {"id": "rocket", "emoji": "🚀", "label": "Fusée"}, {"id": "ninja", "emoji": "🥷", "label": "Ninja"}, {"id": "astronaut", "emoji": "🧑‍🚀", "label": "Astronaute"}], "heroes": [{"id": "cleopatre", "prenom": "Cléopâtre", "nom": "", "pays": "Égypte", "metier": "Reine", "connu": "Elle a dirigé l’Égypte et était très forte en diplomatie.", "epo": "Antiquité", "points": ["Reine d’Égypte", "Parlait plusieurs langues", "Grande stratège"], "fun": "Elle aimait apprendre et convaincre."}, {"id": "vercingetorix", "prenom": "Vercingétorix", "nom": "", "pays": "Gaule", "metier": "Chef gaulois", "connu": "Il a essayé d’unir les Gaulois pour résister à Rome.", "epo": "Antiquité", "points": ["Chef courageux", "Bataille d’Alésia (repère)", "Symbole de résistance"], "fun": "Son prénom est difficile… mais super connu !"}, {"id": "julescesar", "prenom": "Jules", "nom": "César", "pays": "Rome (Italie)", "metier": "Général", "connu": "Il a conquis la Gaule et a écrit des récits de ses campagnes.", "epo": "Antiquité", "points": ["Général romain", "Conquête de la Gaule", "Écrivain"], "fun": "Il écrivait autant qu’il commandait."}, {"id": "clovis", "prenom": "Clovis", "nom": "", "pays": "Royaume des Francs", "metier": "Roi", "connu": "Roi des Francs, repère important en CM1.", "epo": "Moyen Âge (début)", "points": ["Roi des Francs", "Rassemble des territoires", "Repère d’histoire"], "fun": "On le retient comme un “début” de l’histoire de France."}, {"id": "charlemagne", "prenom": "Charlemagne", "nom": "", "pays": "Empire carolingien", "metier": "Empereur", "connu": "Couronné empereur en 800 ; il soutenait l’école.", "epo": "Moyen Âge", "points": ["Couronné en 800", "Aide l’école", "Grand empire"], "fun": "Il voulait que les enfants apprennent."}, {"id": "jeannedarc", "prenom": "Jeanne", "nom": "d’Arc", "pays": "France", "metier": "Héroïne", "connu": "Symbole de courage pendant la guerre de Cent Ans.", "epo": "Moyen Âge", "points": ["Courageuse", "Aide son pays", "Symbole fort"], "fun": "Elle est devenue une figure très célèbre."}, {"id": "leonard", "prenom": "Léonard", "nom": "de Vinci", "pays": "Italie", "metier": "Artiste et inventeur", "connu": "Il a peint, inventé et rempli des carnets d’idées.", "epo": "Renaissance", "points": ["Peintre", "Inventeur", "Curieux de tout"], "fun": "Il dessinait des machines incroyables."}, {"id": "louis14", "prenom": "Louis", "nom": "XIV", "pays": "France", "metier": "Roi", "connu": "Il a fait de Versailles un lieu très important.", "epo": "Temps modernes", "points": ["Versailles", "Roi Soleil", "Pouvoir fort"], "fun": "Versailles était immense !"}, {"id": "napoleon", "prenom": "Napoléon", "nom": "Bonaparte", "pays": "France", "metier": "Empereur", "connu": "Il a dirigé la France et a fait de grandes réformes.", "epo": "Époque contemporaine (début)", "points": ["Empereur", "Réformes", "Histoire de France"], "fun": "Son nom est partout dans l’histoire."}, {"id": "pasteur", "prenom": "Louis", "nom": "Pasteur", "pays": "France", "metier": "Scientifique", "connu": "Il a aidé à comprendre les microbes et les vaccins.", "epo": "XIXe siècle", "points": ["Microbes", "Vaccins", "Hygiène"], "fun": "Se laver les mains, c’est aussi de la science !"}, {"id": "mariecurie", "prenom": "Marie", "nom": "Curie", "pays": "Pologne/France", "metier": "Scientifique", "connu": "Elle a fait des découvertes sur la radioactivité.", "epo": "XXe siècle", "points": ["Recherche", "Courage", "Découvertes"], "fun": "Elle a travaillé sur l’invisible."}, {"id": "mandela", "prenom": "Nelson", "nom": "Mandela", "pays": "Afrique du Sud", "metier": "Président", "connu": "Il a lutté contre l’injustice et a défendu la paix.", "epo": "XXe siècle", "points": ["Justice", "Paix", "Dialogue"], "fun": "Il croyait à la force du respect."}]};
+const QCOUNT = 15;
+
+/* -------------------- Stockage / Profils -------------------- */
+const LS_KEY = "apprenons_ensemble_v2";
+const defaultState = { activeProfileId:null, profiles:[] };
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(LS_KEY);
+    if(!raw) return structuredClone(defaultState);
+    const s = JSON.parse(raw);
+    return {...structuredClone(defaultState), ...s};
+  }catch(e){ return structuredClone(defaultState); }
+}
+let appState = loadState();
+
+function saveState(){ localStorage.setItem(LS_KEY, JSON.stringify(appState)); render(); }
+
+function avatarById(id){ return APP_DATA.avatars.find(a=>a.id===id) || APP_DATA.avatars[0]; }
+
+function freshProfile(name, avatarId){
+  const av = avatarById(avatarId);
+  return {
+    id: "p"+Math.random().toString(16).slice(2),
+    name: (name||"Ayoub").trim(),
+    avatarId: av.id,
+    points: 0,
+    level: 1,
+    starsBalance: 0,
+    starsTotalEarned: 0,
+    subjectStats: {
+      fr:{correct:0,total:0,streakPerfect:0},
+      math:{correct:0,total:0,streakPerfect:0},
+      hist:{correct:0,total:0,streakPerfect:0},
+      geo:{correct:0,total:0,streakPerfect:0},
+    },
+    trophies:{fr:[], math:[], hist:[], geo:[]},
+    records:{fr:0, math:0, hist:0, geo:0},
+    heroesUnlocked:[]
+  };
+}
+
+function ensureAtLeastOneProfile(){
+  if(appState.profiles.length===0){
+    const p = freshProfile("Ayoub","panda");
+    appState.profiles.push(p);
+    appState.activeProfileId = p.id;
+    saveState();
+  }
+}
+
+function getActiveProfile(){
+  if(!appState.activeProfileId) return null;
+  return appState.profiles.find(p=>p.id===appState.activeProfileId) || null;
+}
+
+/* -------------------- Modal helpers -------------------- */
+function showModal(innerHtml){
+  const wrap = document.getElementById("modalWrap");
+  wrap.innerHTML = `<div class="modal" onclick="closeModal()"></div><div class="modal-inner">${innerHtml}</div>`;
+  wrap.classList.add("show");
+}
+function closeModal(){
+  const wrap = document.getElementById("modalWrap");
+  wrap.classList.remove("show");
+  wrap.innerHTML = "";
+}
+
+/* -------------------- Fireworks (récompense !) -------------------- */
+function rand(a,b){ return a + Math.random()*(b-a); }
+function showFireworks(){
+  const fx = document.getElementById("fx");
+  fx.innerHTML = "";
+  fx.classList.add("show");
+  const w = window.innerWidth, h = window.innerHeight;
+  const bursts = 5;
+  for(let b=0;b<bursts;b++){
+    const cx = rand(w*0.2, w*0.8);
+    const cy = rand(h*0.18, h*0.55);
+    ["✨","🎉","⭐","💥"].forEach((emoji)=>{
+      const s = document.createElement("div");
+      s.className = "spark";
+      s.textContent = emoji;
+      s.style.left = cx+"px";
+      s.style.top  = cy+"px";
+      s.style.setProperty("--dx", (rand(-140,140))+"px");
+      s.style.setProperty("--dy", (rand(-140,140))+"px");
+      fx.appendChild(s);
+    });
+    for(let i=0;i<24;i++){
+      const p=document.createElement("div");
+      p.className="particle";
+      p.style.left = cx+"px";
+      p.style.top  = cy+"px";
+      p.style.background = `hsl(${Math.floor(rand(0,360))}, 90%, 55%)`;
+      p.style.setProperty("--dx", (rand(-180,180))+"px");
+      p.style.setProperty("--dy", (rand(-180,180))+"px");
+      fx.appendChild(p);
+    }
+  }
+  setTimeout(()=>fx.classList.remove("show"), 950);
+}
+
+/* -------------------- Progression -------------------- */
+function clampLevel(points){
+  const t=[0,120,260,420,600,800,1050,1320,1620,1950,2310];
+  let lvl=1;
+  for(let i=1;i<t.length;i++) if(points>=t[i]) lvl=i;
+  return Math.min(10, Math.max(1, lvl));
+}
+
+function awardTrophies(profile, subject){
+  const st = profile.subjectStats[subject];
+  const pct = st.total ? (st.correct / st.total) : 0;
+  const have = new Set(profile.trophies[subject]);
+  const add = (x)=>{ if(!have.has(x)) profile.trophies[subject].push(x); };
+  if(pct >= 0.60) add("🥉 Bronze");
+  if(pct >= 0.75) add("🥈 Argent");
+  if(pct >= 0.90) add("🥇 Or");
+  if(st.streakPerfect >= 2) add("💎 Diamant");
+}
+
+/* -------------------- QCM : générateurs (sans fautes + sans doublons) -------------------- */
+function makeRng(seed){
+  let x = (seed>>>0) || 123456789;
+  return function(){
+    x ^= x<<13; x>>>=0;
+    x ^= x>>>17; x>>>=0;
+    x ^= x<<5; x>>>=0;
+    return (x>>>0)/4294967296;
+  };
+}
+function rInt(rng,a,b){ return a + Math.floor(rng()*(b-a+1)); }
+function pick(rng,arr){ return arr[Math.floor(rng()*arr.length)]; }
+function shuffle(rng,arr){
+  for(let i=arr.length-1;i>0;i--){
+    const j = Math.floor(rng()*(i+1));
+    [arr[i],arr[j]] = [arr[j],arr[i]];
+  }
+  return arr;
+}
+function qObj(q, choices, answerIdx, exp, stars){
+  return { q, choices, a:answerIdx, exp: exp||"", stars: stars||1 };
+}
+
+/* Maths (avec + de géométrie) */
+function genMath(rng,lvl){
+  const b = Math.min(10, Math.max(1, lvl));
+  const pool = [];
+  if(b<=2) pool.push("add","sub","cmp");
+  if(b<=4) pool.push("mul");
+  if(b>=3) pool.push("prob");
+  if(b>=4) pool.push("div");
+  if(b>=5) pool.push("mes");
+  if(b>=6) pool.push("frac");
+  pool.push("geo"); if(b>=6) pool.push("geo2"); if(b>=8) pool.push("geo3");
+  if(b>=8) pool.push("data");
+  if(b>=9) pool.push("algo");
+  const t = pick(rng, pool);
+
+  if(t==="add"){
+    const max = b<=1?100 : b<=2?500 : 1000;
+    const x=rInt(rng,10,max), y=rInt(rng,10,max);
+    const ans=x+y;
+    const choices = shuffle(rng,[ans, ans+rInt(rng,1,9), ans-rInt(rng,1,9), ans+rInt(rng,10,30)].map(String));
+    return qObj(`Calcule : ${x} + ${y} = ?`, choices, choices.indexOf(String(ans)), "Addition : on réunit les nombres.", 1);
+  }
+  if(t==="sub"){
+    const max = b<=2?500 : 2000;
+    let x=rInt(rng,50,max), y=rInt(rng,10,Math.min(x-1,max));
+    const ans=x-y;
+    const choices = shuffle(rng,[ans, ans+rInt(rng,1,9), ans-rInt(rng,1,9), ans+rInt(rng,10,40)].map(String));
+    return qObj(`Calcule : ${x} − ${y} = ?`, choices, choices.indexOf(String(ans)), "Soustraction : on enlève.", 1);
+  }
+  if(t==="cmp"){
+    const max = b<=2?1000:10000;
+    const x=rInt(rng,10,max), y=rInt(rng,10,max);
+    const sym = x===y ? "=" : (x>y ? ">" : "<");
+    const choices = shuffle(rng,["<",">","="]);
+    return qObj(`Complète : ${x} ___ ${y}`, choices, choices.indexOf(sym), "Compare les milliers, centaines, dizaines…", 1);
+  }
+  if(t==="mul"){
+    const m=b<=3?rInt(rng,2,6):rInt(rng,3,9);
+    const n=b<=3?rInt(rng,2,9):rInt(rng,6,12);
+    const ans=m*n;
+    const choices=shuffle(rng,[ans, ans+m, ans-n, ans+rInt(rng,2,15)].map(String));
+    return qObj(`Calcule : ${m} × ${n} = ?`, choices, choices.indexOf(String(ans)), "Pense aux tables de multiplication.", 1);
+  }
+  if(t==="div"){
+    const d=rInt(rng,2,9);
+    const q=b<=5?rInt(rng,2,12):rInt(rng,6,20);
+    const x=d*q; const ans=q;
+    const choices=shuffle(rng,[ans, ans+1, ans-1, ans+rInt(rng,2,6)].map(String));
+    return qObj(`Calcule : ${x} ÷ ${d} = ?`, choices, choices.indexOf(String(ans)), "Cherche : quel nombre × d = x ?", 1);
+  }
+  if(t==="prob"){
+    const a=rInt(rng,6,35), b2=rInt(rng,4,30);
+    const mode=pick(rng,["plus","reste","paquets"]);
+    if(mode==="plus"){
+      const ans=a+b2;
+      const choices=shuffle(rng,[ans, ans+1, ans-1, ans+rInt(rng,5,12)].map(String));
+      return qObj(`Problème : Ayoub a ${a} billes. Il en gagne ${b2}. Combien a-t-il de billes en tout ?`, choices, choices.indexOf(String(ans)), "En tout → addition.", 1);
+    }
+    if(mode==="reste"){
+      const ans=Math.max(0,a-b2);
+      const choices=shuffle(rng,[ans, ans+1, Math.max(0,ans-1), ans+rInt(rng,2,8)].map(String));
+      return qObj(`Problème : Ayoub a ${a} bonbons. Il en mange ${b2}. Combien lui en reste-t-il ?`, choices, choices.indexOf(String(ans)), "Reste → soustraction.", 1);
+    }
+    const pack=rInt(rng,2,6), each=rInt(rng,2,9);
+    const ans=pack*each;
+    const choices=shuffle(rng,[ans, ans+each, ans-pack, ans+rInt(rng,2,12)].map(String));
+    return qObj(`Problème : Il y a ${pack} paquets de ${each} crayons. Combien y a-t-il de crayons ?`, choices, choices.indexOf(String(ans)), "Paquets identiques → multiplication.", 1);
+  }
+  if(t==="mes"){
+    const kind=pick(rng,["cm→m","g→kg","mL→L"]);
+    if(kind==="cm→m"){
+      const cm=rInt(rng,120,980);
+      const ans=(cm/100).toFixed(2).replace(/0+$/,"").replace(/\.$/,"");
+      const choices=shuffle(rng,[ans, (cm/10).toFixed(1), String(cm), (cm/1000).toFixed(3)].map(String));
+      return qObj(`Mesures : ${cm} cm = ? m`, choices, choices.indexOf(String(ans)), "100 cm = 1 m.", 2);
+    }
+    if(kind==="g→kg"){
+      const g=rInt(rng,500,4500);
+      const ans=(g/1000).toFixed(3).replace(/0+$/,"").replace(/\.$/,"");
+      const choices=shuffle(rng,[ans, (g/100).toFixed(1), String(g), (g/10).toFixed(1)].map(String));
+      return qObj(`Mesures : ${g} g = ? kg`, choices, choices.indexOf(String(ans)), "1000 g = 1 kg.", 2);
+    }
+    const ml=rInt(rng,250,3500);
+    const ans=(ml/1000).toFixed(3).replace(/0+$/,"").replace(/\.$/,"");
+    const choices=shuffle(rng,[ans, (ml/100).toFixed(1), String(ml), (ml/10).toFixed(1)].map(String));
+    return qObj(`Mesures : ${ml} mL = ? L`, choices, choices.indexOf(String(ans)), "1000 mL = 1 L.", 2);
+  }
+  if(t==="frac"){
+    const den=pick(rng,[2,3,4,5,8,10]);
+    const num=rInt(rng,1,den-1);
+    const good=`${num}/${den}`;
+    const choices=shuffle(rng,[good,`${den}/${num}`,`${num+1}/${den}`,`${num}/${den+1}`]);
+    return qObj(`Fraction : “${num} part${num>1?"s":""} sur ${den}” s’écrit…`, choices, choices.indexOf(good), "Numérateur = parts prises ; dénominateur = parts au total.", 2);
+  }
+  if(t==="geo"){
+    const kind=pick(rng,["triangle","rectangle","angle_droit","cercle"]);
+    if(kind==="triangle"){
+      const choices=shuffle(rng,["3","4","5","6"]);
+      return qObj("Géométrie : un triangle a combien de côtés ?", choices, choices.indexOf("3"), "Triangle = 3 côtés.", 2);
+    }
+    if(kind==="rectangle"){
+      const choices=shuffle(rng,["4","2","6","8"]);
+      return qObj("Géométrie : un rectangle a combien d’angles droits ?", choices, choices.indexOf("4"), "Rectangle = 4 angles droits.", 2);
+    }
+    if(kind==="angle_droit"){
+      const choices=shuffle(rng,["90°","45°","180°","360°"]);
+      return qObj("Géométrie : un angle droit mesure…", choices, choices.indexOf("90°"), "Un angle droit mesure 90°.", 2);
+    }
+    const choices=shuffle(rng,["un centre","un sommet","une face","un côté"]);
+    return qObj("Géométrie : un cercle a…", choices, choices.indexOf("un centre"), "Un cercle a un centre.", 2);
+  }
+  if(t==="geo2"){
+    const kind=pick(rng,["perimetre","carre","symetrie"]);
+    if(kind==="perimetre"){
+      const a=rInt(rng,3,12), b=rInt(rng,3,12);
+      const ans=2*(a+b);
+      const choices=shuffle(rng,[ans, ans+2, ans-2, (a*b)].map(String));
+      return qObj(`Géométrie : périmètre d’un rectangle ${a} cm par ${b} cm = ?`, choices, choices.indexOf(String(ans)), "Périmètre = 2 × (longueur + largeur).", 3);
+    }
+    if(kind==="carre"){
+      const choices=shuffle(rng,["4 côtés égaux","2 côtés égaux","3 côtés","aucun côté"]);
+      return qObj("Géométrie : un carré a…", choices, choices.indexOf("4 côtés égaux"), "Un carré a 4 côtés égaux.", 2);
+    }
+    const choices=shuffle(rng,["une droite","un point","un carré","un nombre"]);
+    return qObj("Symétrie : l’axe de symétrie est…", choices, choices.indexOf("une droite"), "L’axe, c’est la “droite miroir”.", 3);
+  }
+  if(t==="geo3"){
+    const kind=pick(rng,["angles_triangle","paralleles","solides"]);
+    if(kind==="angles_triangle"){
+      const choices=shuffle(rng,["3","4","5","6"]);
+      return qObj("Géométrie : un triangle a combien d’angles ?", choices, choices.indexOf("3"), "Un triangle a 3 angles.", 3);
+    }
+    if(kind==="paralleles"){
+      const choices=shuffle(rng,["ne se coupent jamais","se coupent toujours","font un cercle","font un triangle"]);
+      return qObj("Géométrie : deux droites parallèles…", choices, choices.indexOf("ne se coupent jamais"), "Parallèles = elles ne se rencontrent pas.", 3);
+    }
+    const choices=shuffle(rng,["cube","triangle","cercle","segment"]);
+    return qObj("Géométrie : lequel est un solide (en 3D) ?", choices, choices.indexOf("cube"), "Un solide a du volume.", 3);
+  }
+  if(t==="data"){
+    const a=rInt(rng,2,8), b3=rInt(rng,2,8), c=rInt(rng,2,8);
+    const max=Math.max(a,b3,c);
+    const ans=max===a?"bus":max===b3?"vélo":"à pied";
+    const choices=shuffle(rng,["bus","vélo","à pied","trottinette"]);
+    return qObj(`Données : ${a} viennent en bus, ${b3} à vélo, ${c} à pied. Le plus fréquent est…`, choices, choices.indexOf(ans), "Le plus fréquent = la plus grande valeur.", 3);
+  }
+  const x=rInt(rng,1,20);
+  const ans=(x+2)*4;
+  const choices=shuffle(rng,[ans, ans-4, ans+4, (x+2)*2].map(String));
+  return qObj(`Programme de calcul : prends ${x}, ajoute 2, puis multiplie par 4. Résultat ?`, choices, choices.indexOf(String(ans)), "On suit les étapes dans l’ordre.", 3);
+}
+
+/* Français */
+function genFR(rng,lvl){
+  const b=Math.min(10,Math.max(1,lvl));
+  const pool=["verbe","adjectif","ponctuation"];
+  if(b>=2) pool.push("accord");
+  if(b>=4) pool.push("homophones");
+  if(b>=5) pool.push("temps");
+  if(b>=6) pool.push("syn_ant");
+  if(b>=8) pool.push("phrase_complexe");
+  const t=pick(rng,pool);
+
+  if(t==="verbe"){
+    const sujet=pick(rng,["Ayoub","Le chat","Ma sœur","Les enfants"]);
+    const verbe=pick(rng,["mange","joue","court","regarde","lit","dessine"]);
+    const compl=pick(rng,["une pomme","au parc","vite","un livre","la télévision","un robot"]);
+    const q=`Dans la phrase « ${sujet} ${verbe} ${compl} », quel est le verbe ?`;
+    const choices=shuffle(rng,[verbe, sujet, compl.split(" ")[0], "et"]);
+    return qObj(q, choices, choices.indexOf(verbe), "Le verbe dit ce que l’on fait.", 1);
+  }
+  if(t==="adjectif"){
+    const choices=shuffle(rng,["petit","chien","Le","dans"]);
+    return qObj("Dans « Le petit chien », quel mot est un adjectif ?", choices, choices.indexOf("petit"), "Un adjectif décrit un nom.", 1);
+  }
+  if(t==="ponctuation"){
+    const choices=shuffle(rng,["?","!",".",","]);
+    return qObj("Quelle ponctuation termine une question ?", choices, choices.indexOf("?"), "Une question se termine par « ? ».", 1);
+  }
+  if(t==="accord"){
+    const choices=shuffle(rng,["Les chiens mangent.","Les chiens mange.","Les chien mangent.","Les chiens mangé."]);
+    return qObj("Choisis la phrase correcte :", choices, choices.indexOf("Les chiens mangent."), "Avec « les », le verbe est au pluriel.", 2);
+  }
+  if(t==="homophones"){
+    const choices=shuffle(rng,["a","à","as","ont"]);
+    return qObj("Choisis le bon mot : « Il ___ un ballon. »", choices, choices.indexOf("a"), "« a » = verbe avoir. « à » = lieu.", 2);
+  }
+  if(t==="temps"){
+    const choices=shuffle(rng,["imparfait","présent","futur","infinitif"]);
+    return qObj("Dans « Hier, je jouais », le verbe est à…", choices, choices.indexOf("imparfait"), "« je jouais » = imparfait.", 2);
+  }
+  if(t==="syn_ant"){
+    const choices=shuffle(rng,["petit","géant","haut","large"]);
+    return qObj("Quel est l’antonyme de « grand » ?", choices, choices.indexOf("petit"), "Antonyme = contraire.", 2);
+  }
+  const choices=shuffle(rng,["Je mange.","Je mange et je bois.","Mange !","Quel gâteau !"]);
+  return qObj("Quelle phrase est une phrase complexe ?", choices, choices.indexOf("Je mange et je bois."), "Phrase complexe : plusieurs verbes conjugués.", 3);
+}
+
+/* Histoire */
+function genHIST(rng,lvl){
+  const b=Math.min(10,Math.max(1,lvl));
+  const pool=["periodes","gaulois","rome","clovis","charlemagne","versailles"];
+  if(b>=6) pool.push("revolution","napoleon");
+  const t=pick(rng,pool);
+
+  if(t==="periodes"){
+    const choices=shuffle(rng,["Préhistoire","Antiquité","Moyen Âge","Temps modernes"]);
+    return qObj("Quelle période est la plus ancienne ?", choices, choices.indexOf("Préhistoire"), "La Préhistoire est avant l’écriture.", 1);
+  }
+  if(t==="gaulois"){
+    const choices=shuffle(rng,["Les Gaulois","Les Vikings","Les Incas","Les astronautes"]);
+    return qObj("Avant les Romains, qui vivait en Gaule ?", choices, choices.indexOf("Les Gaulois"), "La Gaule était habitée par les Gaulois.", 1);
+  }
+  if(t==="rome"){
+    const choices=shuffle(rng,["Jules César","Charlemagne","Louis XIV","Napoléon"]);
+    return qObj("Qui conquiert la Gaule pour Rome ?", choices, choices.indexOf("Jules César"), "Jules César mène la conquête.", 2);
+  }
+  if(t==="clovis"){
+    const choices=shuffle(rng,["Clovis","Louis IX","François Ier","Henri IV"]);
+    return qObj("Quel roi des Francs est un repère en CM1 ?", choices, choices.indexOf("Clovis"), "Clovis est roi des Francs.", 2);
+  }
+  if(t==="charlemagne"){
+    const choices=shuffle(rng,["800","1492","1789","1914"]);
+    return qObj("Charlemagne est couronné empereur en…", choices, choices.indexOf("800"), "Charlemagne est couronné en 800.", 3);
+  }
+  if(t==="versailles"){
+    const choices=shuffle(rng,["Versailles","Rome","Athènes","Londres"]);
+    return qObj("Louis XIV est associé au château de…", choices, choices.indexOf("Versailles"), "Louis XIV est lié à Versailles.", 2);
+  }
+  if(t==="revolution"){
+    const choices=shuffle(rng,["1789","800","52 av. J.-C.","2020"]);
+    return qObj("La Révolution française commence en…", choices, choices.indexOf("1789"), "1789 est un repère important.", 3);
+  }
+  const choices=shuffle(rng,["Empereur","Pharaon","Chevalier","Explorateur"]);
+  return qObj("Napoléon Bonaparte devient…", choices, choices.indexOf("Empereur"), "Napoléon devient empereur.", 3);
+}
+
+/* Géographie */
+function genGEO(rng,lvl){
+  const pool=["legende","points","paysage","villecampagne","echelles","transport","relief"];
+  const t=pick(rng,pool);
+
+  if(t==="legende"){
+    const choices=shuffle(rng,["expliquer les symboles","raconter une histoire","compter","dessiner"]);
+    return qObj("Sur une carte, la légende sert à…", choices, choices.indexOf("expliquer les symboles"), "La légende explique les signes.", 2);
+  }
+  if(t==="points"){
+    const choices=shuffle(rng,["Nord / Sud / Est / Ouest","1 / 2 / 3 / 4","lundi / mardi","bleu / rouge"]);
+    return qObj("Les points cardinaux sont…", choices, choices.indexOf("Nord / Sud / Est / Ouest"), "N / S / E / O.", 1);
+  }
+  if(t==="paysage"){
+    const choices=shuffle(rng,["des éléments naturels et humains","seulement des voitures","seulement des animaux","seulement des jeux"]);
+    return qObj("Un paysage, c’est…", choices, choices.indexOf("des éléments naturels et humains"), "Nature + constructions humaines.", 1);
+  }
+  if(t==="villecampagne"){
+    const choices=shuffle(rng,["ville","campagne","océan","montagne"]);
+    return qObj("Beaucoup d’immeubles et de commerces → plutôt…", choices, choices.indexOf("ville"), "En ville, c’est plus dense.", 1);
+  }
+  if(t==="echelles"){
+    const choices=shuffle(rng,["mon quartier","ma ville","la France","le monde"]);
+    return qObj("Du plus proche au plus lointain, on commence par…", choices, choices.indexOf("mon quartier"), "On part du plus proche.", 1);
+  }
+  if(t==="transport"){
+    const choices=shuffle(rng,["se déplacer","manger","dormir","chanter"]);
+    return qObj("Les transports servent à…", choices, choices.indexOf("se déplacer"), "Transport = déplacement.", 1);
+  }
+  const choices=shuffle(rng,["montagne","dessert","table","cahier"]);
+  return qObj("Lequel est un relief ?", choices, choices.indexOf("montagne"), "Un relief est une forme du terrain.", 2);
+}
+
+function normalizeKey(q){
+  return q.toLowerCase()
+    .replace(/[“”«»]/g,'"')
+    .replace(/\s+/g," ")
+    .trim();
+}
+
+/* Génération SANS DOUBLONS */
+function generateQuestionsUnique(subject, lvl){
+  const baseSeed = (lvl*99991) + (subject==="fr"?17:subject==="math"?31:subject==="hist"?47:59);
+  let rng = makeRng(baseSeed + Math.floor(Math.random()*100000));
+  const seen = new Set();
+  const qs = [];
+  let guard = 0;
+  while(qs.length < QCOUNT && guard < 2500){
+    let q;
+    if(subject==="math") q = genMath(rng,lvl);
+    else if(subject==="fr") q = genFR(rng,lvl);
+    else if(subject==="hist") q = genHIST(rng,lvl);
+    else q = genGEO(rng,lvl);
+
+    const key = normalizeKey(q.q) + "||" + q.choices.join("|");
+    if(!seen.has(key)){
+      seen.add(key);
+      qs.push(q);
+    } else {
+      rng = makeRng(baseSeed + (++guard)*123 + Math.floor(Math.random()*999));
+    }
+    guard++;
+  }
+  while(qs.length < QCOUNT){
+    qs.push(qObj("Bonus : choisis la bonne réponse 🙂", ["A","B","C","D"], 0, "On continue !", 1));
+  }
+  return qs;
+}
+
+/* -------------------- Labels -------------------- */
+function subjectLabel(s){ return s==="fr"?"📚 Français":s==="math"?"🔢 Maths":s==="hist"?"🏛️ Histoire":"🗺️ Géographie"; }
+function subjectTag(s){ return s==="fr"?"fr":s==="math"?"math":s==="hist"?"hist":"geo"; }
+
+/* -------------------- Héros : images + boutique -------------------- */
+function heroImgDataUri(heroId){
+  const map = {
+    cleopatre: ["👑","#f59e0b","#fde68a"],
+    vercingetorix: ["🛡️","#16a34a","#bbf7d0"],
+    julescesar: ["🏛️","#2563eb","#bfdbfe"],
+    clovis: ["⚔️","#7c3aed","#e9d5ff"],
+    charlemagne: ["📜","#ea580c","#fed7aa"],
+    jeannedarc: ["🗡️","#0ea5e9","#bae6fd"],
+    leonard: ["🎨","#a855f7","#f5d0fe"],
+    louis14: ["🏰","#f43f5e","#fecdd3"],
+    napoleon: ["🎖️","#334155","#cbd5e1"],
+    pasteur: ["🧪","#22c55e","#bbf7d0"],
+    mariecurie: ["🔬","#06b6d4","#cffafe"],
+    mandela: ["🕊️","#ef4444","#fecaca"],
+  };
+  const v = map[heroId] || ["⭐","#7c3aed","#e9d5ff"];
+  const icon=v[0], c1=v[1], c2=v[2];
+  const svg = `
+  <svg xmlns="http://www.w3.org/2000/svg" width="260" height="160" viewBox="0 0 260 160">
+    <defs>
+      <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="${c2}"/>
+        <stop offset="1" stop-color="${c1}"/>
+      </linearGradient>
+    </defs>
+    <rect x="10" y="10" rx="18" ry="18" width="240" height="140" fill="url(#g)"/>
+    <circle cx="80" cy="80" r="42" fill="rgba(255,255,255,.75)"/>
+    <text x="80" y="92" text-anchor="middle" font-size="34">${icon}</text>
+    <rect x="130" y="46" rx="12" ry="12" width="98" height="26" fill="rgba(255,255,255,.75)"/>
+    <rect x="130" y="78" rx="12" ry="12" width="112" height="26" fill="rgba(255,255,255,.6)"/>
+    <rect x="130" y="110" rx="12" ry="12" width="86" height="26" fill="rgba(255,255,255,.5)"/>
+  </svg>`;
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.trim());
+}
+
+function getHeroById(id){ return APP_DATA.heroes.find(h=>h.id===id); }
+
+function heroCardFull(h){
+  const img = heroImgDataUri(h.id);
+  return `
+    <div class="card" style="border:2px dashed rgba(255,111,0,.35); overflow:hidden">
+      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start">
+        <img src="${img}" alt="Héros" style="width:260px;max-width:100%;border-radius:16px;border:1px solid rgba(0,0,0,.08)"/>
+        <div style="flex:1;min-width:220px">
+          <div class="tag" style="background:#fff3e0;border-color:rgba(255,111,0,.25)">🏛️ ${h.epo}</div>
+          <h3 style="margin:10px 0 6px;">🧠 ${h.prenom} ${h.nom}</h3>
+          <div class="muted">🌍 <b>${h.pays}</b> • 👔 <b>${h.metier}</b></div>
+          <div class="muted" style="margin-top:8px"><b>Pourquoi il/elle est connu(e) :</b> ${h.connu}</div>
+          <ul style="margin:10px 0 0 18px">
+            ${h.points.map(p=>`<li>${p}</li>`).join("")}
+          </ul>
+          <div class="muted" style="margin-top:8px">✨ Fun : ${h.fun}</div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function heroMini(h, locked=false){
+  const img = heroImgDataUri(h.id);
+  return `
+    <div style="padding:10px;border-radius:14px;border:1px solid rgba(0,0,0,.08);background:#fff">
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <img src="${img}" alt="Mini" style="width:92px;height:56px;object-fit:cover;border-radius:12px;border:1px solid rgba(0,0,0,.08)"/>
+        <div style="flex:1;min-width:200px">
+          <div style="font-weight:1000">${locked?"🔒":"🧠"} ${h.prenom} ${h.nom}</div>
+          <div class="small">🏛️ ${h.epo} • 🌍 ${h.pays} • 👔 ${h.metier}</div>
+          <div class="muted" style="margin-top:6px">${locked?"Débloque cette fiche en échangeant 50 ⭐.":("<b>Connu pour :</b> "+h.connu)}</div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function canExchangeHero(profile){
+  return profile.starsBalance >= 50 && profile.heroesUnlocked.length < APP_DATA.heroes.length;
+}
+
+function openHeroesShop(){
+  const profile = getActiveProfile(); if(!profile) return;
+  const unlocked = new Set(profile.heroesUnlocked);
+  const shopable = APP_DATA.heroes.filter(h=>!unlocked.has(h.id));
+  const next = shopable[0];
+
+  const exchangeBtn = canExchangeHero(profile)
+    ? `<button class="btn btn-primary" onclick="exchangeHero()">🎁 Échanger 50 ⭐</button>`
+    : `<button class="btn btn-ghost" disabled>🔒 Il faut 50 ⭐ (tu as ${profile.starsBalance} ⭐)</button>`;
+
+  const collection = profile.heroesUnlocked.map(id=>heroMini(getHeroById(id))).join("") || `<div class="muted">Pas encore de fiches… gagne des ⭐ ⭐</div>`;
+  const preview = next ? heroMini(next, true) : `<div class="muted">Tu as tout débloqué ! 🎉</div>`;
+
+  showModal(`
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+      <h2 style="margin:0">🏛️ Boutique des Héros</h2>
+      <button class="btn btn-ghost" onclick="closeModal()">✖</button>
+    </div>
+    <div class="muted">Chaque fiche coûte <b>50 ⭐</b>. Tu peux garder tes ⭐ ou les échanger 👌</div>
+    <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      ${exchangeBtn}
+      <span class="badge">⭐ Dispo : ${profile.starsBalance} • Total gagné : ${profile.starsTotalEarned}</span>
+    </div>
+    <hr/>
+    <h3 style="margin:0 0 6px;">👀 Prochaine fiche</h3>
+    ${preview}
+    <hr/>
+    <h3 style="margin:0 0 6px;">📚 Ma collection</h3>
+    <div style="display:grid;gap:10px;margin-top:8px">${collection}</div>
+  `);
+}
+
+function exchangeHero(){
+  const profile = getActiveProfile(); if(!profile) return;
+  if(!canExchangeHero(profile)) return;
+  const unlocked = new Set(profile.heroesUnlocked);
+  const next = APP_DATA.heroes.find(h=>!unlocked.has(h.id));
+  if(!next) return;
+
+  profile.starsBalance -= 50;
+  profile.heroesUnlocked.push(next.id);
+  saveState();
+
+  showFireworks();
+
+  showModal(`
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+      <h2 style="margin:0">🎉 Gagné ! Nouvelle fiche débloquée !</h2>
+      <button class="btn btn-ghost" onclick="closeModal()">✖</button>
+    </div>
+    <div class="muted">Bravo ! Tu as échangé 50 ⭐. Il te reste <b>${profile.starsBalance}</b> ⭐.</div>
+    <div style="margin-top:12px">${heroCardFull(next)}</div>
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">
+      <button class="btn btn-primary" onclick="closeModal()">Super ! 🚀</button>
+      <button class="btn btn-ghost" onclick="openHeroesShop()">Retour boutique</button>
+    </div>
+  `);
+}
+
+/* -------------------- Classement (entre enfants) -------------------- */
+function openLeaderboard(){
+  const list = [...appState.profiles]
+    .sort((a,b)=>b.points-a.points || b.starsTotalEarned-a.starsTotalEarned || a.name.localeCompare(b.name));
+
+  const rows = list.map((p,idx)=>{
+    const av = avatarById(p.avatarId);
+    const r = idx+1;
+    const medal = r===1?"🥇":r===2?"🥈":r===3?"🥉":"🏁";
+    return `
+      <div class="card" style="margin-top:10px; border:2px solid ${p.id===appState.activeProfileId?"rgba(255,111,0,.35)":"rgba(0,0,0,.06)"}">
+        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div style="font-size:30px">${av.emoji}</div>
+            <div>
+              <div style="font-weight:1100">${medal} #${r} • ${p.name} ${p.id===appState.activeProfileId?"✅":""}</div>
+              <div class="small">Niveau ${p.level} • Points <b>${p.points}</b> • ⭐ total <b>${p.starsTotalEarned}</b></div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-ghost" onclick="setActiveProfile('${p.id}')">Choisir</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  showModal(`
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+      <h2 style="margin:0">🏆 Classement de la classe</h2>
+      <button class="btn btn-ghost" onclick="closeModal()">✖</button>
+    </div>
+    <div class="muted">Chaque enfant joue avec son profil. Le classement se met à jour automatiquement.</div>
+    ${rows || "<div class='muted' style='margin-top:10px'>Aucun profil.</div>"}
+    <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="closeModal()">OK</button>
+    </div>
+  `);
+}
+
+/* -------------------- Profils -------------------- */
+function setActiveProfile(id){ appState.activeProfileId=id; saveState(); closeModal(); }
+
+function openProfilesManager(){
+  const cards = appState.profiles.map(p=>{
+    const av=avatarById(p.avatarId);
+    const active = p.id===appState.activeProfileId;
+    return `<div class="card" style="margin-top:10px; border:2px solid ${active?"rgba(255,111,0,.35)":"rgba(0,0,0,.06)"}">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="font-size:30px">${av.emoji}</div>
+          <div>
+            <div style="font-weight:1100">${p.name} ${active?"✅":""}</div>
+            <div class="small">Niveau ${p.level} • ⭐ dispo ${p.starsBalance} • Points ${p.points}</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-ghost" onclick="setActiveProfile('${p.id}')">Choisir</button>
+          <button class="btn btn-ghost" onclick="editProfile('${p.id}')">🧸 Avatar</button>
+          <button class="btn btn-ghost" onclick="renameProfile('${p.id}')">✏️ Prénom</button>
+          <button class="btn btn-ghost" onclick="resetProfile('${p.id}')">🧹 Reset</button>
+        </div>
+      </div>
+    </div>`;
+  }).join("");
+
+  showModal(`
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+      <h2 style="margin:0">👨‍👩‍👧‍👦 Profils</h2>
+      <button class="btn btn-ghost" onclick="closeModal()">✖</button>
+    </div>
+    <div class="muted">Créer un profil = jouer séparément. Même téléphone, chacun son compte 🙂</div>
+    <div style="margin-top:10px">
+      <button class="btn btn-primary" onclick="createProfile()">➕ Créer un profil</button>
+      <button class="btn btn-ghost" onclick="openLeaderboard()">🏆 Voir le classement</button>
+    </div>
+    ${cards}
+  `);
+}
+
+function createProfile(){
+  const name = prompt("Prénom du joueur :", "");
+  if(!name || !name.trim()) return;
+  const p = freshProfile(name.trim(), APP_DATA.avatars[Math.floor(Math.random()*APP_DATA.avatars.length)].id);
+  appState.profiles.push(p);
+  appState.activeProfileId = p.id;
+  saveState();
+  closeModal();
+}
+
+function renameProfile(id){
+  const p = appState.profiles.find(x=>x.id===id); if(!p) return;
+  const name = prompt("Nouveau prénom :", p.name);
+  if(name && name.trim()) p.name = name.trim();
+  saveState();
+}
+
+function resetProfile(id){
+  if(!confirm("Recommencer à 0 pour ce profil ?")) return;
+  const idx = appState.profiles.findIndex(p=>p.id===id);
+  if(idx<0) return;
+  const old = appState.profiles[idx];
+  appState.profiles[idx] = freshProfile(old.name, old.avatarId);
+  appState.profiles[idx].id = old.id;
+  saveState();
+}
+
+function editProfile(id){
+  const p = appState.profiles.find(x=>x.id===id); if(!p) return;
+  const grid = APP_DATA.avatars.map(a=>{
+    const sel = a.id===p.avatarId ? "sel" : "";
+    return `<div class="avatarCard ${sel}" onclick="pickAvatar('${id}','${a.id}')">
+      <div class="e">${a.emoji}</div><div class="small">${a.label}</div>
+    </div>`;
+  }).join("");
+  showModal(`
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+      <h2 style="margin:0">🧸 Choisir un avatar</h2>
+      <button class="btn btn-ghost" onclick="closeModal()">✖</button>
+    </div>
+    <div class="muted">Clique un avatar mignon 🙂</div>
+    <div class="avatarGrid">${grid}</div>
+    <div style="margin-top:12px;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="closeModal()">OK</button>
+    </div>
+  `);
+}
+function pickAvatar(profileId, avatarId){
+  const p = appState.profiles.find(x=>x.id===profileId); if(!p) return;
+  p.avatarId = avatarId;
+  saveState();
+  editProfile(profileId);
+}
+
+/* -------------------- IA adversaires (pas humiliant) -------------------- */
+function genBotScores(A){
+  const clamp=(x)=>Math.max(0, Math.min(QCOUNT, x));
+  let deltas;
+  if(A<=3) deltas=[-1,0,1];
+  else if(A<=7) deltas=[-2,-1,0,1];
+  else if(A<=11) deltas=[-2,-1,0,1,2];
+  else deltas=[-3,-2,-1,0];
+  const pick1=(arr)=>arr[Math.floor(Math.random()*arr.length)];
+  const biased=()=>{
+    const neg=deltas.filter(d=>d<=0);
+    return (Math.random()<0.65)?pick1(neg):pick1(deltas);
+  };
+  const b1=clamp(A+biased()), b2=clamp(A+biased()), b3=clamp(A+biased());
+  const cap=(A<=3)?(A+1):QCOUNT;
+  return [Math.min(b1,cap),Math.min(b2,cap),Math.min(b3,cap)];
+}
+function medal(rank){
+  if(rank===1) return "🥇 Médaille d’or";
+  if(rank===2) return "🥈 Médaille d’argent";
+  if(rank===3) return "🥉 Médaille de bronze";
+  return "";
+}
+
+/* -------------------- Jeu -------------------- */
+let current = { subject:null, qIndex:0, answers:[], qs:[] };
+
+function startQuiz(subject){
+  const p = getActiveProfile(); if(!p) return;
+  current.subject = subject;
+  current.qIndex = 0;
+  current.answers = [];
+  current.qs = generateQuestionsUnique(subject, p.level);
+  renderQuiz();
+}
+
+function answer(choiceIdx){
+  const p = getActiveProfile(); if(!p) return;
+  const q = current.qs[current.qIndex];
+  const correct = (choiceIdx === q.a);
+  current.answers.push({choiceIdx, correct, stars:q.stars||1});
+
+  const btns = [...document.querySelectorAll(".choice")];
+  btns.forEach((b,i)=>{
+    b.disabled = true;
+    if(i===q.a) b.classList.add("correct");
+    if(i===choiceIdx && !correct) b.classList.add("wrong");
+  });
+
+  const explain = document.createElement("div");
+  explain.style.marginTop = "10px";
+  const good = correct ? "✅ Bravo !" : "✨ Ce n’est pas grave : on apprend !";
+  explain.innerHTML = `
+    <div class="muted"><b>${good}</b><br/>${q.exp}</div>
+    <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="nextQuestion()">➡️ Suivant</button>
+      <button class="btn btn-ghost" onclick="renderHome()">🏠 Accueil</button>
+    </div>
+  `;
+  document.querySelector(".qbox").appendChild(explain);
+}
+
+function nextQuestion(){
+  current.qIndex++;
+  if(current.qIndex < QCOUNT) renderQuiz();
+  else finishQuiz();
+}
+
+function finishQuiz(){
+  const p = getActiveProfile(); if(!p) return;
+  const sub = current.subject;
+  const good = current.answers.filter(x=>x.correct).length;
+  const starsEarned = current.answers.filter(x=>x.correct).reduce((s,x)=>s+(x.stars||1),0);
+
+  p.subjectStats[sub].correct += good;
+  p.subjectStats[sub].total += QCOUNT;
+
+  if(good === QCOUNT) p.subjectStats[sub].streakPerfect += 1;
+  else p.subjectStats[sub].streakPerfect = 0;
+
+  p.records[sub] = Math.max(p.records[sub]||0, good);
+
+  const gainedPoints = 20 + good*2 + Math.min(10, Math.floor(starsEarned/5));
+  p.points += gainedPoints;
+  p.level = clampLevel(p.points);
+
+  p.starsBalance += starsEarned;
+  p.starsTotalEarned += starsEarned;
+
+  awardTrophies(p, sub);
+
+  const [bLeo,bInes,bSamir] = genBotScores(good);
+  const players = [
+    {name:`${p.name} ${avatarById(p.avatarId).emoji}`, score:good, me:true},
+    {name:"Léo 🤖", score:bLeo},
+    {name:"Inès 🤖", score:bInes},
+    {name:"Samir 🤖", score:bSamir},
+  ];
+  players.sort((a,b)=>{
+    if(b.score!==a.score) return b.score-a.score;
+    if(a.me) return -1;
+    if(b.me) return 1;
+    return a.name.localeCompare(b.name);
+  });
+  const myRank = players.findIndex(x=>x.me)+1;
+  const podium = players.slice(0,3);
+
+  if(myRank<=3) showFireworks();
+
+  const msg = myRank===1 ? "🥳 Incroyable ! Tu es 1er !" : (myRank<=3 ? "🎉 Bravo, podium !" : "💪 Tu progresses ! Rejoue pour t’améliorer ⭐");
+
+  mainCard.innerHTML = `
+    <div class="tag ${subjectTag(sub)}">${subjectLabel(sub)}</div>
+    <h2 style="margin:10px 0 6px;">Résultat : ${good} / ${QCOUNT} ✅</h2>
+    <div class="muted">${msg} Tu gagnes <b>${gainedPoints}</b> points et <b>${starsEarned}</b> ⭐.</div>
+
+    <div style="margin-top:12px;" class="podium">
+      <div class="pod"><div class="m">🥇</div><div class="n">${podium[0].name}</div><div class="s">${podium[0].score}/${QCOUNT}</div></div>
+      <div class="pod"><div class="m">🥈</div><div class="n">${podium[1].name}</div><div class="s">${podium[1].score}/${QCOUNT}</div></div>
+      <div class="pod"><div class="m">🥉</div><div class="n">${podium[2].name}</div><div class="s">${podium[2].score}/${QCOUNT}</div></div>
+    </div>
+
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="startQuiz('${sub}')">🔁 Rejouer</button>
+      <button class="btn btn-purple" onclick="renderChooseSubject()">🎯 Choisir une matière</button>
+      <button class="btn btn-ghost" onclick="openLeaderboard()">🏆 Classement</button>
+      <button class="btn btn-ghost" onclick="openHeroesShop()">🏛️ Boutique Héros</button>
+    </div>
+
+    <div style="margin-top:12px;" class="muted">Ton rang : <b>${myRank}</b>/4 • ${myRank<=3?medal(myRank):""}</div>
+  `;
+
+  sideCard.innerHTML = `
+    <h3 style="margin:0 0 8px;">⭐ Étoiles</h3>
+    <div class="muted">Disponible : <b>${p.starsBalance}</b> ⭐<br/>Total gagné : <b>${p.starsTotalEarned}</b> ⭐</div>
+    <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="openHeroesShop()">🎁 Échanger des ⭐</button>
+      <button class="btn btn-ghost" onclick="openProfilesManager()">👨‍👩‍👧‍👦 Profils</button>
+    </div>
+    <div style="margin-top:14px;">
+      <h3 style="margin:0 0 8px;">🏆 Trophées</h3>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        ${p.trophies[sub].length ? p.trophies[sub].map(t=>`<span class="badge">${t}</span>`).join("") : `<span class="muted">Bientôt… ✨</span>`}
+      </div>
+    </div>
+  `;
+
+  saveState();
+}
+
+/* -------------------- UI / Renders -------------------- */
+function renderQuickStats(profile){
+  const line=(sub)=>{
+    const st=profile.subjectStats[sub];
+    const pct=st.total ? Math.round(100*st.correct/st.total) : 0;
+    return `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed rgba(0,0,0,.08)">
+      <div>${subjectLabel(sub)}</div>
+      <div><b>${pct}%</b> <span class="muted">(${st.correct}/${st.total})</span></div>
+    </div>`;
+  };
+  return `<div>${line("fr")}${line("math")}${line("hist")}${line("geo")}</div>`;
+}
+
+function renderChooseSubject(){
+  const p=getActiveProfile(); if(!p) return;
+  mainCard.innerHTML = `
+    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+      <div>
+        <div class="tag" style="background:#fff3e0;border-color:rgba(255,111,0,.22)">🎯 Choisis une matière</div>
+        <h2 style="margin:10px 0 4px;">Prêt à jouer ? 😄</h2>
+        <div class="muted">Chaque QCM contient <b>${QCOUNT} questions</b> (sans doublons). La difficulté augmente avec le niveau.</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-ghost" onclick="renderHome()">🏠 Accueil</button>
+        <button class="btn btn-ghost" onclick="openHeroesShop()">🏛️ Boutique Héros</button>
+      </div>
+    </div>
+
+    <div style="margin-top:12px;" class="grid2">
+      <button class="btn btn-primary" onclick="startQuiz('fr')">📚 Français</button>
+      <button class="btn btn-primary" onclick="startQuiz('math')">🔢 Maths + Géométrie</button>
+      <button class="btn btn-primary" onclick="startQuiz('hist')">🏛️ Histoire</button>
+      <button class="btn btn-primary" onclick="startQuiz('geo')">🗺️ Géographie</button>
+    </div>
+  `;
+
+  sideCard.innerHTML = `
+    <h3 style="margin:0 0 8px;">👦 Ton profil</h3>
+    <div class="muted">Niveau : <b>${p.level}</b> • Points : <b>${p.points}</b></div>
+    <div style="margin-top:12px;">
+      <h3 style="margin:0 0 8px;">📊 Stats</h3>
+      ${renderQuickStats(p)}
+    </div>
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-ghost" onclick="openProfilesManager()">👨‍👩‍👧‍👦 Profils</button>
+      <button class="btn btn-ghost" onclick="openLeaderboard()">🏆 Classement</button>
+    </div>
+  `;
+}
+
+function renderHome(){
+  const p=getActiveProfile(); if(!p) return;
+  const av=avatarById(p.avatarId);
+
+  mainCard.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+      <div>
+        <div class="tag" style="background:#fff3e0;border-color:rgba(255,111,0,.22)">👋 Salut ${p.name} ${av.emoji} !</div>
+        <h2 style="margin:10px 0 4px;">On joue et on apprend ! 🎮📚</h2>
+        <div class="muted">Gagne des ⭐ en répondant bien, échange-les contre des fiches Héros 🏛️</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-ghost" onclick="openProfilesManager()">👨‍👩‍👧‍👦 Profils</button>
+        <button class="btn btn-ghost" onclick="openLeaderboard()">🏆 Classement</button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="k">🎯 Niveau</div><div class="v">${p.level}</div></div>
+      <div class="stat"><div class="k">⭐ Étoiles dispo</div><div class="v">${p.starsBalance}</div></div>
+      <div class="stat"><div class="k">🏛️ Fiches Héros</div><div class="v">${p.heroesUnlocked.length}</div></div>
+    </div>
+
+    <div style="margin-top:12px;" class="grid2">
+      <button class="btn btn-primary" onclick="renderChooseSubject()">🚀 Jouer</button>
+      <button class="btn btn-purple" onclick="openHeroesShop()">🎁 Boutique des Héros</button>
+    </div>
+
+    <div style="margin-top:14px;" class="qbox">
+      <div style="font-weight:1100">✨ Astuce</div>
+      <div class="muted" style="margin-top:6px">Tu peux jouer <b>seul</b> ou <b>à plusieurs</b> sur le même téléphone : un profil par enfant 🙂</div>
+    </div>
+  `;
+
+  sideCard.innerHTML = `
+    <h3 style="margin:0 0 8px;">📊 Tes stats</h3>
+    ${renderQuickStats(p)}
+    <div style="margin-top:12px;">
+      <h3 style="margin:0 0 8px;">⭐ Étoiles</h3>
+      <div class="muted">Disponible : <b>${p.starsBalance}</b> ⭐<br/>Total gagné : <b>${p.starsTotalEarned}</b> ⭐</div>
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="openHeroesShop()">🎁 Échanger des ⭐</button>
+        <button class="btn btn-ghost" onclick="resetCurrent()">🧹 Reset</button>
+      </div>
+    </div>
+  `;
+}
+
+function resetCurrent(){
+  const p=getActiveProfile(); if(!p) return;
+  if(!confirm("Recommencer à 0 pour ce profil ?")) return;
+  const idx=appState.profiles.findIndex(x=>x.id===p.id);
+  appState.profiles[idx]=freshProfile(p.name, p.avatarId);
+  appState.profiles[idx].id=p.id;
+  saveState();
+}
+
+function renderQuiz(){
+  const p=getActiveProfile(); if(!p) return;
+  const q=current.qs[current.qIndex];
+  const sub=current.subject;
+
+  mainCard.innerHTML = `
+    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+      <div>
+        <div class="tag ${subjectTag(sub)}">${subjectLabel(sub)}</div>
+        <h2 style="margin:10px 0 4px;">Question ${current.qIndex+1} / ${QCOUNT}</h2>
+        <div class="muted">Niveau ${p.level} • ⭐ dispo ${p.starsBalance}</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-ghost" onclick="renderChooseSubject()">🎯 Matières</button>
+        <button class="btn btn-ghost" onclick="renderHome()">🏠 Accueil</button>
+      </div>
+    </div>
+
+    <div class="qbox">
+      <div style="font-weight:1100;font-size:16px;">${q.q}</div>
+      <div id="choices"></div>
+      <div class="muted" style="margin-top:10px">⭐ Cette question rapporte : <b>${q.stars||1}</b> ⭐ si tu réussis.</div>
+    </div>
+  `;
+
+  const choicesEl=document.getElementById("choices");
+  choicesEl.innerHTML = q.choices.map((c,i)=>`<button class="choice" onclick="answer(${i})">${String.fromCharCode(65+i)}. ${c}</button>`).join("");
+
+  sideCard.innerHTML = `
+    <h3 style="margin:0 0 8px;">🎮 Motivation</h3>
+    <div class="muted">Réponds tranquillement. Si tu te trompes, tu apprends ! 💪</div>
+    <div style="margin-top:12px;">
+      <h3 style="margin:0 0 8px;">🏆 Raccourcis</h3>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-ghost" onclick="openLeaderboard()">🏆 Classement</button>
+        <button class="btn btn-ghost" onclick="openProfilesManager()">👨‍👩‍👧‍👦 Profils</button>
+        <button class="btn btn-ghost" onclick="openHeroesShop()">🏛️ Héros</button>
+      </div>
+    </div>
+  `;
+}
+
+function render(){
+  ensureAtLeastOneProfile();
+  const p=getActiveProfile();
+  const av=avatarById(p.avatarId);
+  document.getElementById("playerBadge").textContent = `${av.emoji} ${p.name}`;
+  document.getElementById("level").textContent = p.level;
+  document.getElementById("stars").textContent = p.starsBalance;
+  renderHome();
+}
+
+ensureAtLeastOneProfile();
+render();
+</script>
+</body>
+</html>
